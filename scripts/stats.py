@@ -1,4 +1,5 @@
 """Refresh the public profile card using GitHub CLI. Requires Python 3.10+."""
+from hashlib import sha256
 from html import escape
 import json
 from pathlib import Path
@@ -103,10 +104,12 @@ for i, (value, label, color) in enumerate([(tag, "Setup release", pink), (downlo
 svg.append("</svg>")
 alt = (f"{repos} public repositories, {prs} PRs ({opened} open), {issues} issues, "
        f"{downloads} public release asset downloads, {followers} followers.")
+card = "\n".join(svg) + "\n"
+version = sha256(card.encode("utf8")).hexdigest()[:12]
 readme = Path("README.md")
-body, edits = re.subn(r'<img src="assets/stats\.(?:png|svg)"[^>]*>', lambda _: f'<img src="assets/stats.svg" width="100%" alt="{escape(alt)}">', readme.read_text(encoding="utf8"))
+body, edits = re.subn(r'<img src="assets/stats\.(?:png|svg)(?:\?v=[a-f0-9]+)?"[^>]*>', lambda _: f'<img src="assets/stats.svg?v={version}" width="100%" alt="{escape(alt)}">', readme.read_text(encoding="utf8"))
 if edits != 1:
     raise RuntimeError("Expected one stats card")
-Path("assets/stats.svg").write_text("\n".join(svg) + "\n", encoding="utf8")
+Path("assets/stats.svg").write_text(card, encoding="utf8")
 readme.write_text(body, encoding="utf8")
 print(alt)

@@ -36,6 +36,6 @@ I make Windows tools and game mods. Sometimes I sit down to play for ten minutes
 
 ## GitHub stats
 
-<img src="assets/stats.svg" width="100%" alt="12 public repositories, 8 PRs (6 open), 14 issues, 32 public release asset downloads, 2 followers.">
+<img src="assets/stats.svg?v=2fb91ce3bb26" width="100%" alt="12 public repositories, 8 PRs (6 open), 14 issues, 32 public release asset downloads, 2 followers.">
 
 <sub>Public GitHub stats · Refreshed every 12 hours · Downloads count individual files from my accessible public releases</sub>
