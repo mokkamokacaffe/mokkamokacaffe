@@ -45,4 +45,4 @@ const mokka = {
 
 ## 📊 GitHub stats
 
-<img src="assets/stats.svg?v=2fb91ce3bb26" width="100%" alt="12 public repositories, 8 PRs (6 open), 14 issues, 32 public release asset downloads, 2 followers.">
+<img src="assets/stats.svg?v=cd470f3f6431" width="100%" alt="13 public repositories, 8 PRs (6 open), 14 issues, 33 public release asset downloads, 2 followers.">
