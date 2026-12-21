@@ -25,10 +25,30 @@ repos, followers = user["public_repos"], user["followers"]
 prs, opened, issues = count("is:pr"), count("is:pr+is:open"), count("is:issue")
 release = api(PROJECT + "/releases/latest")
 tag = release["tag_name"]
-installers = [a for a in release["assets"] if a["name"].lower().endswith(".msi")]
-if not installers or opened > prs:
-    raise RuntimeError("Inconsistent statistics or no MSI in the latest release")
-downloads = sum(a["download_count"] for a in installers)
+if opened > prs:
+    raise RuntimeError("Inconsistent pull request counts")
+
+
+def pages(path):
+    return json.loads(subprocess.check_output(
+        ["gh", "api", "--paginate", "--slurp", f"{path}?per_page=100"]
+    ))
+
+
+def release_downloads():
+    total_downloads = 0
+    for page in pages(f"users/{USER}/repos"):
+        for repo in page:
+            if repo["disabled"] or repo["private"] or repo["owner"]["login"] != USER:
+                continue
+            for releases in pages(f"repos/{repo['full_name']}/releases"):
+                for item in releases:
+                    if not item["draft"]:
+                        total_downloads += sum(asset["download_count"] for asset in item["assets"])
+    return total_downloads
+
+
+downloads = release_downloads()
 languages = sorted(api(PROJECT + "/languages").items(), key=lambda pair: -pair[1])
 total = sum(n for _, n in languages)
 if not total:
@@ -74,7 +94,7 @@ text(764, 81, f"{opened} / {prs}", white, 20, 700, "middle")
 text(764, 100, "PRs open", dim, 12, 600, "middle")
 icons = ["M0 -12 L12 0 0 12 -12 0Z", "M-2 -12 H2 V3 H9 L0 13 -9 3 H-2Z",
          "M0 -13 L4 -4 14 -4 6 2 9 12 0 6 -9 12 -6 2 -14 -4 -4 -4Z"]
-for i, (value, label, color) in enumerate([(tag, "Setup release", pink), (downloads, "MSI downloads", cyan), (followers, "Followers", palette[2])]):
+for i, (value, label, color) in enumerate([(tag, "Setup release", pink), (downloads, "Releases Downloaded", cyan), (followers, "Followers", palette[2])]):
     x = 1 + 291 * i
     box(x, 170, 276, 80)
     svg.append(f'<g transform="translate({x+42} 210)"><path d="M0 -24 L21 -12 21 12 0 24 -21 12 -21 -12Z" stroke="{color}" fill="none"/><path d="{icons[i]}" fill="{color}"/></g>')
@@ -82,7 +102,7 @@ for i, (value, label, color) in enumerate([(tag, "Setup release", pink), (downlo
     text(x + 85, 230, label, dim, 14, 400)
 svg.append("</svg>")
 alt = (f"{repos} public repositories, {prs} PRs ({opened} open), {issues} issues, "
-       f"{downloads} MSI downloads for Kerosene Setup {tag}, {followers} followers.")
+       f"{downloads} public release asset downloads, {followers} followers.")
 readme = Path("README.md")
 body, edits = re.subn(r'<img src="assets/stats\.(?:png|svg)"[^>]*>', lambda _: f'<img src="assets/stats.svg" width="100%" alt="{escape(alt)}">', readme.read_text(encoding="utf8"))
 if edits != 1:

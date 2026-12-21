@@ -10,6 +10,7 @@ I make Windows tools and game mods. Sometimes I sit down to play for ten minutes
 |---|---|
 | [Kerosene Setup](https://github.com/mokkamokacaffe/Kerosene-Setup) | A Windows installer for Kerosene with online and offline Workshop installs, add-ons and themes. |
 | [Vehicle & Transportation](https://github.com/ACDevkit/Kerosene/pull/330) | My Kerosene proposal for seat selection, lighting, trailer controls and driveable trains. |
+| [Kerosene Multiplayer](https://github.com/mokkamokacaffe/Kerosene-multiplayer/releases/tag/1.4.0-stutter-test.1) | A community build of 1.4.0 that skips unnecessary outfit reads to reduce stutter, even with multiplayer off. |
 
 <h3 align="center">Tech stack</h3>
 
@@ -35,6 +36,6 @@ I make Windows tools and game mods. Sometimes I sit down to play for ten minutes
 
 ## GitHub stats
 
-<img src="assets/stats.svg" width="100%" alt="12 public repositories, 8 PRs (6 open), 14 issues, 6 MSI downloads for Kerosene Setup v0.1.5, 2 followers.">
+<img src="assets/stats.svg" width="100%" alt="12 public repositories, 8 PRs (6 open), 14 issues, 32 public release asset downloads, 2 followers.">
 
-<sub>Public GitHub stats · Refreshed daily · MSI downloads for the latest release</sub>
+<sub>Public GitHub stats · Refreshed every 12 hours · Downloads count individual files from my accessible public releases</sub>

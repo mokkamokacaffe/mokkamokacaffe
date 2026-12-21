@@ -1,7 +1,7 @@
 name: Refresh public stats
 on:
   schedule:
-    - cron: '23 5 * * *'
+    - cron: '23 5,17 * * *'
   workflow_dispatch:
 
 permissions:
@@ -16,7 +16,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Refresh GitHub activity and latest Setup release
+      - name: Refresh GitHub activity and public release downloads
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/stats.py
