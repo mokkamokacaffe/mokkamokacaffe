@@ -1,4 +1,4 @@
-<img src="assets/night.svg" width="100%" alt="mokkamokacaffe · Game mods and Windows tools">
+<img src="assets/midnight64.gif" width="100%" alt="mokkamokacaffe · XCL graphics, game mods and Windows tools">
 
 ## ☕ About me
 
@@ -10,7 +10,17 @@ const mokka = {
 };
 ```
 
-## 🚇 Featured projects
+## 🌄 XCL · Where it started
+
+My XCL work started here on GitHub. I like chasing the kind of rendering glitch that disappears the moment you try to show someone. Here are three of my original pull requests from the XCL archive.
+
+<p align="center">
+<a href="https://git.gtahub.st/github/xcl-dev--xcl/pulls/1872"><img src="assets/xcl0.svg" width="32%" alt="Test isolation — Give each test process its own data folder so parallel runs keep their files separate."></a>
+<a href="https://git.gtahub.st/github/xcl-dev--xcl/pulls/2124"><img src="assets/xcl1.svg" width="32%" alt="Single-seed replay — Replay one failing shader seed and make sure the test reports the failure."></a>
+<a href="https://git.gtahub.st/github/xcl-dev--xcl/pulls/2553"><img src="assets/xcl2.svg" width="32%" alt="Shader manifests — Record which files came from the same shader translation so they can be checked offline."></a>
+</p>
+
+## 🚇 Kerosene · Mods and Windows tools
 
 <p align="center">
 <a href="https://github.com/mokkamokacaffe/Kerosene-Setup"><img src="assets/pin0.svg" width="32%" alt="Kerosene Setup — Install Kerosene, add-ons and themes in one wizard, online or offline."></a>
