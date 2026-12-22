@@ -22,7 +22,7 @@ jobs:
         run: python3 scripts/stats.py
       - name: Publish changes only
         run: |
-          git add assets/stats.svg README.md
+          git add -A -- 'assets/stats-*.svg' README.md
           if git diff --cached --quiet; then
             echo "Public stats unchanged"
             exit 0

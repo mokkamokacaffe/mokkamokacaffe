@@ -116,10 +116,17 @@ alt = (f"{repos} public repositories, {prs} PRs ({opened} open), {issues} issues
        f"{downloads:,} public release asset downloads including {INSTALLER}, {followers} followers.")
 card = "\n".join(svg) + "\n"
 version = sha256(card.encode("utf8")).hexdigest()[:12]
+filename = f"assets/stats-{version}.svg"
 readme = Path("README.md")
-body, edits = re.subn(r'<img src="assets/stats\.(?:png|svg)(?:\?v=[a-f0-9]+)?"[^>]*>', lambda _: f'<img src="assets/stats.svg?v={version}" width="100%" alt="{escape(alt)}">', readme.read_text(encoding="utf8"))
-if edits != 1:
+body = readme.read_text(encoding="utf8")
+matches = list(re.finditer(r'<img src="(assets/stats(?:-[a-f0-9]{12})?\.svg)(?:\?v=[a-f0-9]+)?"[^>]*>', body))
+if len(matches) != 1:
     raise RuntimeError("Expected one stats card")
-Path("assets/stats.svg").write_text(card, encoding="utf8")
-readme.write_text(body, encoding="utf8")
+match = matches[0]
+previous = match.group(1)
+image = f'<img src="{filename}" width="100%" alt="{escape(alt)}">'
+Path(filename).write_bytes(card.encode("utf8"))
+readme.write_text(body[:match.start()] + image + body[match.end():], encoding="utf8")
+if previous != filename:
+    Path(previous).unlink(missing_ok=True)
 print(alt)
