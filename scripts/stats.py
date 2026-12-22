@@ -8,6 +8,7 @@ import subprocess
 
 USER = "mokkamokacaffe"
 PROJECT = f"repos/{USER}/Kerosene-Setup"
+INSTALLER = "ACDevkit/Kerosene-Installer"
 
 
 def api(path):
@@ -37,15 +38,24 @@ def pages(path):
 
 
 def release_downloads():
-    total_downloads = 0
+    sources = {INSTALLER}
     for page in pages(f"users/{USER}/repos"):
         for repo in page:
             if repo["disabled"] or repo["private"] or repo["owner"]["login"] != USER:
                 continue
-            for releases in pages(f"repos/{repo['full_name']}/releases"):
-                for item in releases:
-                    if not item["draft"]:
-                        total_downloads += sum(asset["download_count"] for asset in item["assets"])
+            sources.add(repo["full_name"])
+
+    total_downloads = 0
+    for source in sorted(sources):
+        subtotal = sum(
+            asset["download_count"]
+            for releases in pages(f"repos/{source}/releases")
+            for item in releases if not item["draft"]
+            for asset in item["assets"]
+        )
+        if subtotal:
+            print(f"{source}: {subtotal} release asset downloads")
+        total_downloads += subtotal
     return total_downloads
 
 
@@ -95,7 +105,7 @@ text(764, 81, f"{opened} / {prs}", white, 20, 700, "middle")
 text(764, 100, "PRs open", dim, 12, 600, "middle")
 icons = ["M0 -12 L12 0 0 12 -12 0Z", "M-2 -12 H2 V3 H9 L0 13 -9 3 H-2Z",
          "M0 -13 L4 -4 14 -4 6 2 9 12 0 6 -9 12 -6 2 -14 -4 -4 -4Z"]
-for i, (value, label, color) in enumerate([(tag, "Setup release", pink), (downloads, "Releases Downloaded", cyan), (followers, "Followers", palette[2])]):
+for i, (value, label, color) in enumerate([(tag, "Setup release", pink), (f"{downloads:,}", "Releases Downloaded", cyan), (followers, "Followers", palette[2])]):
     x = 1 + 291 * i
     box(x, 170, 276, 80)
     svg.append(f'<g transform="translate({x+42} 210)"><path d="M0 -24 L21 -12 21 12 0 24 -21 12 -21 -12Z" stroke="{color}" fill="none"/><path d="{icons[i]}" fill="{color}"/></g>')
@@ -103,7 +113,7 @@ for i, (value, label, color) in enumerate([(tag, "Setup release", pink), (downlo
     text(x + 85, 230, label, dim, 14, 400)
 svg.append("</svg>")
 alt = (f"{repos} public repositories, {prs} PRs ({opened} open), {issues} issues, "
-       f"{downloads} public release asset downloads, {followers} followers.")
+       f"{downloads:,} public release asset downloads including {INSTALLER}, {followers} followers.")
 card = "\n".join(svg) + "\n"
 version = sha256(card.encode("utf8")).hexdigest()[:12]
 readme = Path("README.md")

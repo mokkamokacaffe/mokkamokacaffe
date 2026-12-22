@@ -40,7 +40,7 @@
 <text x="86" y="230" font-size="14" fill="#babed4" font-weight="400" text-anchor="start">Setup release</text>
 <rect x="292" y="170" width="276" height="80" rx="10" fill="#0c1021" stroke="#353654"/>
 <g transform="translate(334 210)"><path d="M0 -24 L21 -12 21 12 0 24 -21 12 -21 -12Z" stroke="#5de9ff" fill="none"/><path d="M-2 -12 H2 V3 H9 L0 13 -9 3 H-2Z" fill="#5de9ff"/></g>
-<text x="377" y="208" font-size="22" fill="#5de9ff" font-weight="600" text-anchor="start">47</text>
+<text x="377" y="208" font-size="22" fill="#5de9ff" font-weight="600" text-anchor="start">3,479</text>
 <text x="377" y="230" font-size="14" fill="#babed4" font-weight="400" text-anchor="start">Releases Downloaded</text>
 <rect x="583" y="170" width="276" height="80" rx="10" fill="#0c1021" stroke="#353654"/>
 <g transform="translate(625 210)"><path d="M0 -24 L21 -12 21 12 0 24 -21 12 -21 -12Z" stroke="#c3a2ff" fill="none"/><path d="M0 -13 L4 -4 14 -4 6 2 9 12 0 6 -9 12 -6 2 -14 -4 -4 -4Z" fill="#c3a2ff"/></g>
