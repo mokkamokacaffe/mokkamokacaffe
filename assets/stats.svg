@@ -31,8 +31,8 @@
 <text x="457" y="131" font-size="15" fill="#babed4" font-weight="400" text-anchor="start">Issues opened</text>
 <text x="628" y="131" font-size="17" fill="#f6f4ff" font-weight="600" text-anchor="start">14</text>
 <circle cx="764" cy="77" r="47" fill="none" stroke="#333453" stroke-width="6" pathLength="100" stroke-dasharray="100.00 100" transform="rotate(-90 764 77)"/>
-<circle cx="764" cy="77" r="47" fill="none" stroke="#5de9ff" stroke-width="6" pathLength="100" stroke-dasharray="62.50 100" transform="rotate(-90 764 77)"/>
-<text x="764" y="81" font-size="20" fill="#f6f4ff" font-weight="700" text-anchor="middle">5 / 8</text>
+<circle cx="764" cy="77" r="47" fill="none" stroke="#5de9ff" stroke-width="6" pathLength="100" stroke-dasharray="50.00 100" transform="rotate(-90 764 77)"/>
+<text x="764" y="81" font-size="20" fill="#f6f4ff" font-weight="700" text-anchor="middle">4 / 8</text>
 <text x="764" y="100" font-size="12" fill="#babed4" font-weight="600" text-anchor="middle">PRs open</text>
 <rect x="1" y="170" width="276" height="80" rx="10" fill="#0c1021" stroke="#353654"/>
 <g transform="translate(43 210)"><path d="M0 -24 L21 -12 21 12 0 24 -21 12 -21 -12Z" stroke="#ff65ac" fill="none"/><path d="M0 -12 L12 0 0 12 -12 0Z" fill="#ff65ac"/></g>
@@ -44,6 +44,6 @@
 <text x="377" y="230" font-size="14" fill="#babed4" font-weight="400" text-anchor="start">Releases Downloaded</text>
 <rect x="583" y="170" width="276" height="80" rx="10" fill="#0c1021" stroke="#353654"/>
 <g transform="translate(625 210)"><path d="M0 -24 L21 -12 21 12 0 24 -21 12 -21 -12Z" stroke="#c3a2ff" fill="none"/><path d="M0 -13 L4 -4 14 -4 6 2 9 12 0 6 -9 12 -6 2 -14 -4 -4 -4Z" fill="#c3a2ff"/></g>
-<text x="668" y="208" font-size="22" fill="#c3a2ff" font-weight="600" text-anchor="start">2</text>
+<text x="668" y="208" font-size="22" fill="#c3a2ff" font-weight="600" text-anchor="start">3</text>
 <text x="668" y="230" font-size="14" fill="#babed4" font-weight="400" text-anchor="start">Followers</text>
 </svg>
