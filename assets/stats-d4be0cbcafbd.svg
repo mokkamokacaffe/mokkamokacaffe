@@ -27,12 +27,12 @@
 <text x="457" y="69" font-size="15" fill="#babed4" font-weight="400" text-anchor="start">Repositories</text>
 <text x="628" y="69" font-size="17" fill="#f6f4ff" font-weight="600" text-anchor="start">13</text>
 <text x="457" y="100" font-size="15" fill="#babed4" font-weight="400" text-anchor="start">Pull requests</text>
-<text x="628" y="100" font-size="17" fill="#f6f4ff" font-weight="600" text-anchor="start">9</text>
+<text x="628" y="100" font-size="17" fill="#f6f4ff" font-weight="600" text-anchor="start">10</text>
 <text x="457" y="131" font-size="15" fill="#babed4" font-weight="400" text-anchor="start">Issues opened</text>
 <text x="628" y="131" font-size="17" fill="#f6f4ff" font-weight="600" text-anchor="start">14</text>
 <circle cx="764" cy="77" r="47" fill="none" stroke="#333453" stroke-width="6" pathLength="100" stroke-dasharray="100.00 100" transform="rotate(-90 764 77)"/>
-<circle cx="764" cy="77" r="47" fill="none" stroke="#5de9ff" stroke-width="6" pathLength="100" stroke-dasharray="55.56 100" transform="rotate(-90 764 77)"/>
-<text x="764" y="81" font-size="20" fill="#f6f4ff" font-weight="700" text-anchor="middle">5 / 9</text>
+<circle cx="764" cy="77" r="47" fill="none" stroke="#5de9ff" stroke-width="6" pathLength="100" stroke-dasharray="60.00 100" transform="rotate(-90 764 77)"/>
+<text x="764" y="81" font-size="20" fill="#f6f4ff" font-weight="700" text-anchor="middle">6 / 10</text>
 <text x="764" y="100" font-size="12" fill="#babed4" font-weight="600" text-anchor="middle">PRs open</text>
 <rect x="1" y="170" width="276" height="80" rx="10" fill="#0c1021" stroke="#353654"/>
 <g transform="translate(43 210)"><path d="M0 -24 L21 -12 21 12 0 24 -21 12 -21 -12Z" stroke="#ff65ac" fill="none"/><path d="M0 -12 L12 0 0 12 -12 0Z" fill="#ff65ac"/></g>
@@ -40,7 +40,7 @@
 <text x="86" y="230" font-size="14" fill="#babed4" font-weight="400" text-anchor="start">Setup release</text>
 <rect x="292" y="170" width="276" height="80" rx="10" fill="#0c1021" stroke="#353654"/>
 <g transform="translate(334 210)"><path d="M0 -24 L21 -12 21 12 0 24 -21 12 -21 -12Z" stroke="#5de9ff" fill="none"/><path d="M-2 -12 H2 V3 H9 L0 13 -9 3 H-2Z" fill="#5de9ff"/></g>
-<text x="377" y="208" font-size="22" fill="#5de9ff" font-weight="600" text-anchor="start">4,440</text>
+<text x="377" y="208" font-size="22" fill="#5de9ff" font-weight="600" text-anchor="start">7,403</text>
 <text x="377" y="230" font-size="14" fill="#babed4" font-weight="400" text-anchor="start">Releases Downloaded</text>
 <rect x="583" y="170" width="276" height="80" rx="10" fill="#0c1021" stroke="#353654"/>
 <g transform="translate(625 210)"><path d="M0 -24 L21 -12 21 12 0 24 -21 12 -21 -12Z" stroke="#c3a2ff" fill="none"/><path d="M0 -13 L4 -4 14 -4 6 2 9 12 0 6 -9 12 -6 2 -14 -4 -4 -4Z" fill="#c3a2ff"/></g>
