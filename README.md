@@ -55,4 +55,4 @@ My XCL work started here on GitHub. I like chasing the kind of rendering glitch 
 
 ## 📊 GitHub stats
 
-<img src="assets/stats-1fec99dead98.svg" width="100%" alt="15 public repositories, 11 PRs (5 open), 15 issues, 47,697 public release asset downloads including ACDevkit/Kerosene-Installer, 3 followers.">
+<img src="assets/stats-50055b4d8fcb.svg" width="100%" alt="15 public repositories, 12 PRs (6 open), 15 issues, 50,207 public release asset downloads including ACDevkit/Kerosene-Installer, 3 followers.">
